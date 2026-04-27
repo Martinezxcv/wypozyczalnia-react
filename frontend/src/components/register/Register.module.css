@@ -1,0 +1,20 @@
+@import "../login/Login.module.css"; /* Import your login styles */
+
+.registerCard {
+    max-width: 950px; /* Slightly wider for the double inputs */
+    min-height: 650px; /* Slightly taller */
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.row input {
+    flex: 1;
+}
+
+/* Adjust padding so everything fits */
+.formColumn {
+    padding: 20px 40px;
+}

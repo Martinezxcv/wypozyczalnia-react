@@ -1,0 +1,179 @@
+/* src/components/Login/Login.module.css */
+
+.mainWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Keeps the background full-screen */
+    background-color: #0b2559; /* Your dark blue */
+    padding: 20px; /* Essential padding for smaller screens */
+}
+
+/* The white container card - UPDATE THIS CLASS */
+.loginCard {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 850px;
+
+    /* CHANGE THIS: Remove fixed height, use min-height or let it flow */
+    min-height: 550px;
+    display: flex;
+    overflow: hidden;
+}
+
+/* LEFT COLUMN: The image side - TWEAK THIS */
+.imageColumn {
+    flex: 1; /* Still 50% width */
+}
+
+.imageColumn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the snowboarder fit perfectly within the 500px height */
+    display: block; /* Removes any baseline spacing under the image */
+}
+
+/* RIGHT COLUMN: The form side - TWEAK THIS */
+.formColumn {
+    flex: 1;
+    padding: 30px 40px; /* Top/Bottom 30px, Left/Right 40px */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* This keeps everything centered vertically */
+}
+
+.logoArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px; /* Spacing below logo */
+    width: 100%;
+}
+
+.mainLogo {
+    height: 70px; /* Keep it a reasonable size */
+    width: auto;
+    object-fit: contain;
+    /* REMOVE margin-top: 120px; completely */
+}
+
+.logoIcon {
+    color: #3b82f6;
+    font-size: 24px;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.rentalTitle {
+    font-size: 32px;
+    font-weight: bold;
+    color: #000000;
+    margin: 0;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.inputField {
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.inputField:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.loginButton {
+    margin-top: 10px;
+    padding: 14px;
+    background-color: #1e1e1e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100px;
+}
+
+.loginButton:hover {
+    background-color: #333;
+}
+
+.secondaryLinks {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.forgotLink {
+    color: #3b82f6;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.registerText {
+    display: block;
+}
+
+.registerLink {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footerLinks {
+    margin-top: 50px;
+    font-size: 12px;
+    color: #888;
+}
+
+.footerLinks a {
+    color: #888;
+    text-decoration: none;
+}
+
+.footerLinks a:hover {
+    text-decoration: underline;
+}
+
+.errorMessage {
+    background-color: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fda4af;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
