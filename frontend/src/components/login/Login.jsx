@@ -4,7 +4,7 @@ import {Link, useNavigate} from 'react-router-dom';
 import styles from './Login.module.css';
 import loginBg from '@/assets/Snowboarder.jpg';
 import logoImg from '@/assets/shredgear-logo.png'
-import {authService} from "@/services/api.js";
+import {authService} from "@/services/authService.js";
 import {useAuth} from "@/context/AuthContext.jsx";
 import {ROUTES} from "@/Routes.js";
 

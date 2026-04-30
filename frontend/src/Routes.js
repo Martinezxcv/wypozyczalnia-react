@@ -3,6 +3,7 @@ export const ROUTES = {
     REGISTER: '/register',
     DASHBOARD: '/main',
     PRODUCTS: '/products',
+    CART: '/cart',
     PROFILE: '/profile',
     FORGOT_PASSWORD: '/forgot-password',
 };
@@ -10,4 +11,7 @@ export const ROUTES = {
 export const API_ENDPOINTS = {
     LOGIN: '/user/signin',
     REGISTER: '/user/signup',
+    BROWSE_PRODUCTS: '/product',
+    GET_CART: '/cart',
+    ADD_PRODUCT_TO_CART: '/cart/addProduct',
 };

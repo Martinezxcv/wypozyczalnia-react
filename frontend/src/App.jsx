@@ -5,6 +5,7 @@ import Register from "@/components/register/Register.jsx";
 import ProtectedRoute from "@/components/ProtectedRoute.jsx";
 import {ROUTES} from "@/Routes.js";
 import MainLayout from "@/components/layouts/MainLayout.jsx";
+import ProductPage from "@/components/products/ProductPage.jsx";
 
 function App() {
     return (
@@ -18,8 +19,8 @@ function App() {
             <Route element={<ProtectedRoute />}>
                 <Route element={<MainLayout />}>
                     <Route path={ROUTES.DASHBOARD} element={<MainDashboard />} />
-                    {/*<Route path="/products" element={<Products />} />
-                    <Route path="/orders" element={<Orders />} />*/}
+                    <Route path="/products" element={<ProductPage />} />
+                    {/*<Route path="/orders" element={<Orders />} />*/}
                 </Route>
             </Route>
         </Routes>

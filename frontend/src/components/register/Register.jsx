@@ -1,13 +1,22 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import styles from './Register.module.css';
 import registerBg from '@/assets/Snowboarder.jpg';
 import logoImg from '@/assets/shredgear-logo.png';
 import { ROUTES } from "@/Routes.js";
-import { authService } from "@/services/api.js";
+import { authService } from "@/services/authService.js"
 import {registerSchema} from "@/schemas/authSchema.js";
 
 const Register = () => {
+
+    useEffect(() => {
+        document.body.style.overflow = 'hidden';
+
+        return () => {
+            document.body.style.overflow = 'auto';
+        };
+    }, []);
+
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -67,7 +76,6 @@ const Register = () => {
         }
     };
 
-    // Helper to render input groups to keep JSX clean
     const renderInput = (id, placeholder, type = "text") => (
         <div className={styles.inputGroup}>
             <input

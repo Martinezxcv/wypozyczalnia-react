@@ -5,6 +5,7 @@
     min-height: 100vh;
     background-color: #f8f9fa;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-y: visible;
 }
 
 /* --- Navbar Structure --- */
@@ -161,9 +162,10 @@
 
 /* --- Dashboard Content --- */
 .content {
-    flex: 1;
+    flex: 1 0 auto;
     padding: 50px 4rem;
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
+    display: block;
 }

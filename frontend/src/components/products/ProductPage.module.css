@@ -1,0 +1,120 @@
+.container {
+    display: flex;
+    gap: 40px;
+}
+
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    height: fit-content;
+    position: sticky;
+    top: 110px;
+    border: 1px solid #edf2f7;
+}
+
+.stickyFilters {
+    position: sticky;
+    top: 110px;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.filterGroup {
+    margin-top: 20px;
+}
+
+.filterGroup label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #718096;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.filterGroup select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 50px;
+    padding-bottom: 50px;
+}
+
+.pagination button {
+    padding: 10px 18px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.activePage {
+    background: #0066ff !important;
+    color: white;
+    border-color: #0066ff !important;
+}
+
+.priceSlider {
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+    accent-color: #007bff;
+}
+
+.priceLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #a0aec0;
+    margin-top: 5px;
+}
+
+.filterGroup strong {
+    color: #007bff;
+    float: right;
+}
