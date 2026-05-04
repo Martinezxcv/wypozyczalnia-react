@@ -39,6 +39,7 @@
     display: flex;
     gap: 35px;
     margin-left: 20px;
+    align-items: center;
 }
 
 .navItem {
@@ -168,4 +169,52 @@
     width: 100%;
     margin: 0 auto;
     display: block;
+}
+
+/* --- Cart --- */
+.cartWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 0;
+    margin-right: 12px;
+    color: #2d3748;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cartCountBadge {
+    position: absolute;
+    top: 2px;
+    right: -14px;
+
+    background-color: #ff3e3e;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.cartWrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #0066ff;
+    transition: width 0.3s ease;
+}
+
+.cartWrapper:hover::after {
+    width: 100%;
 }

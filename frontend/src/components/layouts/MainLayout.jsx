@@ -1,19 +1,36 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { ROUTES } from '@/Routes';
 import styles from './MainLayout.module.css';
 import logoImg from '@/assets/shredgear-logo.png';
+import {cartService} from "@/services/cartService.js";
 
 const MainLayout = () => {
     const { logout, user } = useAuth();
     const navigate = useNavigate();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [cartCount, setCartCount] = useState(0);
 
     const handleLogout = () => {
         logout();
         navigate(ROUTES.LOGIN);
     };
+
+    useEffect(() => {
+        const updateCartCount = async () => {
+            try {
+                const items = await cartService.getCart();
+                setCartCount(items.length);
+            } catch (err) {
+                console.error("Cart sync failed", err);
+            }
+        };
+        updateCartCount();
+
+        window.addEventListener('cartUpdated', updateCartCount);
+        return () => window.removeEventListener('cartUpdated', updateCartCount);
+    }, []);
 
     return (
         <div className={styles.dashboardContainer}>
@@ -38,6 +55,13 @@ const MainLayout = () => {
 
                         <Link to="/orders" className={styles.navItem}>
                             Orders
+                        </Link>
+
+                        <Link to="/cart" className={styles.cartWrapper}>
+                            Cart
+                            {cartCount > 0 && (
+                                <span className={styles.cartCountBadge}>{cartCount}</span>
+                            )}
                         </Link>
 
                         <div className={styles.accountWrapper}>

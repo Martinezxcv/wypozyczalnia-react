@@ -6,24 +6,42 @@ import ProtectedRoute from "@/components/ProtectedRoute.jsx";
 import {ROUTES} from "@/Routes.js";
 import MainLayout from "@/components/layouts/MainLayout.jsx";
 import ProductPage from "@/components/products/ProductPage.jsx";
+import ProductDetails from "@/components/products/ProductDetails.jsx";
+import Cart from "@/components/cart/Cart.jsx";
+import {Toaster} from "react-hot-toast";
 
 function App() {
     return (
-        <Routes>
-            {/* Public Routes */}
-            <Route path="/" element={<Navigate to={ROUTES.LOGIN} />} />
-            <Route path={ROUTES.LOGIN} element={<Login />} />
-            <Route path={ROUTES.REGISTER} element={<Register />} />
+        <>
+            <Toaster
+                position="top-center"
+                reverseOrder={false}
+                toastOptions={{
+                    style: {
+                        borderRadius: '10px',
+                        background: '#333',
+                        color: '#fff',
+                    },
+                }}
+            />
 
-            {/* Private Routes */}
-            <Route element={<ProtectedRoute />}>
-                <Route element={<MainLayout />}>
-                    <Route path={ROUTES.DASHBOARD} element={<MainDashboard />} />
-                    <Route path="/products" element={<ProductPage />} />
-                    {/*<Route path="/orders" element={<Orders />} />*/}
+            <Routes>
+                {/* Public Routes */}
+                <Route path="/" element={<Navigate to={ROUTES.LOGIN} />} />
+                <Route path={ROUTES.LOGIN} element={<Login />} />
+                <Route path={ROUTES.REGISTER} element={<Register />} />
+
+                {/* Private Routes */}
+                <Route element={<ProtectedRoute />}>
+                    <Route element={<MainLayout />}>
+                        <Route path={ROUTES.DASHBOARD} element={<MainDashboard />} />
+                        <Route path={ROUTES.PRODUCTS} element={<ProductPage />} />
+                        <Route path="/products/:productName" element={<ProductDetails />} />
+                        <Route path={ROUTES.CART} element={<Cart/>} />
+                    </Route>
                 </Route>
-            </Route>
-        </Routes>
+            </Routes>
+        </>
     );
 }
 

@@ -3,6 +3,7 @@ export const ROUTES = {
     REGISTER: '/register',
     DASHBOARD: '/main',
     PRODUCTS: '/products',
+    PRODUCT_DETAILS: '/products/:name',
     CART: '/cart',
     PROFILE: '/profile',
     FORGOT_PASSWORD: '/forgot-password',
@@ -14,4 +15,8 @@ export const API_ENDPOINTS = {
     BROWSE_PRODUCTS: '/product',
     GET_CART: '/cart',
     ADD_PRODUCT_TO_CART: '/cart/addProduct',
+    DELETE_PRODUCT_FROM_CART: '/cart/deleteProduct',
+    CLEAR_CART: '/cart/clear',
+    PLACE_ORDER: '/orders',
+    PRODUCT_DETAILS: (name) => `/product/${encodeURIComponent(name)}`,
 };

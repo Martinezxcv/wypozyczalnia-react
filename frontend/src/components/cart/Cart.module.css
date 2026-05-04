@@ -1,0 +1,116 @@
+.cartPage {
+    padding-top: 20px;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    margin-top: 5px;
+}
+
+/* IMAGE FIX */
+.imageWrapper {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #eee;
+}
+
+.imageWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.itemCard {
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    align-items: center;
+}
+
+.itemInfo {
+    flex-grow: 1;
+}
+
+.removeIconBtn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.removeIconBtn:hover {
+    transform: scale(1.1);
+}
+
+/* SIDEBAR & CALENDAR */
+.stickySummary {
+    position: sticky;
+    top: 110px;
+}
+
+.stickyBox {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.datePickerGroup {
+    margin: 20px 0;
+}
+
+:global(.react-datepicker) {
+    border: none !important;
+    font-family: inherit !important;
+    width: 100% !important;
+}
+
+:global(.react-datepicker__month-container) {
+    width: 100% !important;
+}
+
+.checkoutBtn {
+    width: 100%;
+    padding: 15px;
+    background: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.checkoutBtn:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+}
+
+.totalPrice {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+@media (max-width: 900px) {
+    .mainGrid { grid-template-columns: 1fr; }
+}
