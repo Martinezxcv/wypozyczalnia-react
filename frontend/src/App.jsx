@@ -9,6 +9,7 @@ import ProductPage from "@/components/products/ProductPage.jsx";
 import ProductDetails from "@/components/products/ProductDetails.jsx";
 import Cart from "@/components/cart/Cart.jsx";
 import {Toaster} from "react-hot-toast";
+import Orders from "@/components/orders/Order.jsx";
 
 function App() {
     return (
@@ -36,8 +37,9 @@ function App() {
                     <Route element={<MainLayout />}>
                         <Route path={ROUTES.DASHBOARD} element={<MainDashboard />} />
                         <Route path={ROUTES.PRODUCTS} element={<ProductPage />} />
-                        <Route path="/products/:productName" element={<ProductDetails />} />
+                        <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetails />} />
                         <Route path={ROUTES.CART} element={<Cart/>} />
+                        <Route path={ROUTES.ORDERS} element={<Orders/>} />
                     </Route>
                 </Route>
             </Routes>

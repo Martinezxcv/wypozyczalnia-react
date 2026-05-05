@@ -7,6 +7,7 @@ export const ROUTES = {
     CART: '/cart',
     PROFILE: '/profile',
     FORGOT_PASSWORD: '/forgot-password',
+    ORDERS: '/orders',
 };
 
 export const API_ENDPOINTS = {
@@ -19,4 +20,8 @@ export const API_ENDPOINTS = {
     CLEAR_CART: '/cart/clear',
     PLACE_ORDER: '/orders',
     PRODUCT_DETAILS: (name) => `/product/${encodeURIComponent(name)}`,
+    GET_ORDERS: (isStaff) => isStaff ? '/orders/all' : '/orders',
+    GET_ORDER_DETAILS: `/orders/details`,
+    SEND_INVOICE: `/orders/invoice`,
+    CHANGE_ORDER_STATUS: '/orders/changeOrderStatus',
 };
