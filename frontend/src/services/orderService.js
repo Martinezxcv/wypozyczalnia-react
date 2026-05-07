@@ -2,8 +2,8 @@ import api from './api';
 import {API_ENDPOINTS} from "@/Routes.js";
 
 export const orderService = {
-    getOrders: async () => {
-        const response = await api.get(API_ENDPOINTS.GET_ORDERS);
+    getOrders: async (isStaff) => {
+        const response = await api.get(API_ENDPOINTS.GET_ORDERS(isStaff));
         return response.data;
     },
 

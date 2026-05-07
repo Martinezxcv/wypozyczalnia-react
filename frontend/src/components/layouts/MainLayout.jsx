@@ -53,18 +53,22 @@ const MainLayout = () => {
                             </Link>
                         )}
 
-                        <Link to="/orders" className={styles.navItem}>
+                        <Link to={ROUTES.ORDERS} className={styles.navItem}>
                             Orders
                         </Link>
 
-                        <Link to="/cart" className={styles.cartWrapper}>
+                        <Link to={ROUTES.CART} className={styles.cartWrapper}>
                             Cart
                             {cartCount > 0 && (
                                 <span className={styles.cartCountBadge}>{cartCount}</span>
                             )}
                         </Link>
 
-                        <div className={styles.accountWrapper}>
+                        <div
+                            className={styles.accountWrapper}
+                            onMouseEnter={() => setIsMenuOpen(true)}
+                            onMouseLeave={() => setIsMenuOpen(false)}
+                        >
                             <div
                                 className={styles.navItem}
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -79,7 +83,13 @@ const MainLayout = () => {
                                         <strong>{user?.username}</strong>
                                         <span>{user?.role}</span>
                                     </div>
-                                    <Link to="/profile" className={styles.dropdownItem}>My Profile</Link>
+                                    <Link
+                                        to={ROUTES.ACCOUNT}
+                                        className={styles.dropdownItem}
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        My Profile
+                                    </Link>
                                     <button onClick={handleLogout} className={styles.logoutBtn}>
                                         Logout
                                     </button>

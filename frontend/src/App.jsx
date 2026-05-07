@@ -10,6 +10,7 @@ import ProductDetails from "@/components/products/ProductDetails.jsx";
 import Cart from "@/components/cart/Cart.jsx";
 import {Toaster} from "react-hot-toast";
 import Orders from "@/components/orders/Order.jsx";
+import Account from "@/components/account/account.jsx";
 
 function App() {
     return (
@@ -40,6 +41,7 @@ function App() {
                         <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetails />} />
                         <Route path={ROUTES.CART} element={<Cart/>} />
                         <Route path={ROUTES.ORDERS} element={<Orders/>} />
+                        <Route path={ROUTES.ACCOUNT} element={<Account/>} />
                     </Route>
                 </Route>
             </Routes>

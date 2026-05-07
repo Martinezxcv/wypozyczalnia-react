@@ -8,6 +8,7 @@ export const ROUTES = {
     PROFILE: '/profile',
     FORGOT_PASSWORD: '/forgot-password',
     ORDERS: '/orders',
+    ACCOUNT: '/account'
 };
 
 export const API_ENDPOINTS = {
@@ -24,4 +25,9 @@ export const API_ENDPOINTS = {
     GET_ORDER_DETAILS: `/orders/details`,
     SEND_INVOICE: `/orders/invoice`,
     CHANGE_ORDER_STATUS: '/orders/changeOrderStatus',
+    USER_INFO: '/user/info',
+    UPDATE_USER: '/user/change',
+    GET_ADDRESSES: '/address',
+    ADD_ADDRESS: '/address/add',
+    SET_DEFAULT_ADDRESS: '/address/setDefault',
 };

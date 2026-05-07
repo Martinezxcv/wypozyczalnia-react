@@ -1,0 +1,319 @@
+/* --- Layout & Core Structure --- */
+.settingsPage {
+    background: #f8fafc;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+}
+
+.sidebar {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    height: fit-content;
+}
+
+/* --- User Identity Section --- */
+.userIdentity {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.avatarLarge {
+    width: 80px;
+    height: 80px;
+    background: #0066ff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 102, 255, 0.2);
+}
+
+.userIdentity h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.1rem;
+}
+
+.userIdentity span {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+/* --- Sidebar Navigation --- */
+.sideNav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sideNav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    background: none;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.sideNav button:hover {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.sideNav button.active {
+    background: #eff6ff;
+    color: #0066ff;
+    border: 1px solid #0066ff;
+}
+
+/* --- Cards & Content Containers --- */
+.card {
+    background: white;
+    border: 1px solid #eef2f6;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+.cardHeader h2 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* --- Form Elements --- */
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inputGroup label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.inputGroup input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.inputGroup input:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+/* --- Buttons --- */
+.btnPrimary {
+    background: #0066ff;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btnPrimary:hover {
+    background: #0052cc;
+}
+
+.btnSecondary {
+    color: #0066ff;
+    background: #f0f7ff;
+    border: 1px solid #cce3ff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btnSecondary:hover {
+    background: #e0efff;
+}
+
+.btnGhost {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 8px 16px;
+}
+
+.btnGhost:hover {
+    color: #64748b;
+}
+
+.formActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* --- Display & Security --- */
+.infoDisplay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-weight: 500;
+    padding: 10px;
+    background: #fbfcfd;
+    border-radius: 8px;
+}
+
+.passwordSummary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.passwordSummary p {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* --- Responsive Queries --- */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .formGrid, .infoDisplay {
+        grid-template-columns: 1fr;
+    }
+
+    .passwordSummary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* --- Address Specific Styles --- */
+.addressList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.addressCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+
+.addressCard.default {
+    border: 2px solid #10b981 !important;
+    background: #f0fdf4;
+}
+
+.addressInfo {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.addressIcon {
+    font-size: 1.5rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+
+.addressCard.default .addressIcon {
+    color: #10b981;
+}
+
+.addressInfo p {
+    margin: 0;
+    color: #334155;
+    line-height: 1.4;
+}
+
+.addressHeaderRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.defaultBadge {
+    background: #10b981;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.addressSection h2 {
+    margin-bottom: 20px;
+}

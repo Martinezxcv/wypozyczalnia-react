@@ -28,7 +28,7 @@ const Orders = () => {
 
     const loadOrders = async () => {
         try {
-            const data = await orderService.getOrders();
+            const data = await orderService.getOrders(isStaff);
             setOrders(data);
         } catch (err) {
             toast.error("Failed to load order history");

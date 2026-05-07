@@ -106,7 +106,8 @@
 .dropdown {
     position: absolute;
     right: 0;
-    top: 55px;
+    top: 100%;
+    z-index: 100;
     background: white;
     min-width: 220px;
     border-radius: 12px;
@@ -114,6 +115,16 @@
     border: 1px solid #e2e8f0;
     overflow: hidden;
     animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: transparent;
 }
 
 @keyframes fadeIn {
