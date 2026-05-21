@@ -9,11 +9,22 @@ import {
     HiOutlineEye,
     HiChevronLeft, HiChevronRight
 } from "react-icons/hi2";
-import { HiOutlinePaperAirplane, } from "react-icons/hi2";
-import {HiOutlineEyeOff} from "react-icons/hi";
+import { HiOutlinePaperAirplane } from "react-icons/hi2";
+import { HiOutlineEyeOff } from "react-icons/hi";
+
+// Declarative mapping to eliminate magic numbers and ease backend indexing coordination
+const STATUS_IDS = {
+    PROCESSING: 1,
+    READY: 2,
+    RENTED: 3,
+    RETURNED: 4,
+    REJECTED: 5,
+    ACCEPTED: 6,
+    CANCELED: 7
+};
 
 const Orders = () => {
-    const {user} = useAuth();
+    const { user } = useAuth();
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [expandedOrderId, setExpandedOrderId] = useState(null);
@@ -50,6 +61,7 @@ const Orders = () => {
         );
     }, [orders, filterStatus]);
 
+    // Safety fallback: Reset navigation position indices back to index 1 on switch
     const handleFilterChange = (e) => {
         setFilterStatus(e.target.value);
         setCurrentPage(1);
@@ -63,7 +75,7 @@ const Orders = () => {
         if (!orderDetails[orderId]) {
             try {
                 const data = await orderService.getOrderDetails(orderId);
-                setOrderDetails(prev => ({...prev, [orderId]: data}));
+                setOrderDetails(prev => ({ ...prev, [orderId]: data }));
             } catch (err) {
                 toast.error("Could not fetch items for this order.");
                 return;
@@ -84,6 +96,7 @@ const Orders = () => {
 
     const getStatusClass = (status) => {
         switch (status?.toLowerCase()) {
+            case 'accepted':
             case 'approved':
             case 'ready':
             case 'rented':
@@ -93,7 +106,7 @@ const Orders = () => {
             case 'canceled':
                 return styles.statusRed;
             default:
-                return styles.statusYellow; // Default for 'Processing' or others
+                return styles.statusYellow;
         }
     };
 
@@ -106,7 +119,8 @@ const Orders = () => {
         }
     };
 
-    const totalPages = Math.ceil(filteredOrders.length / ordersPerPage);
+    const totalPages = Math.max(1, Math.ceil(filteredOrders.length / ordersPerPage));
+
     const paginatedOrders = useMemo(() => {
         const start = (currentPage - 1) * ordersPerPage;
         return filteredOrders.slice(start, start + ordersPerPage);
@@ -134,113 +148,122 @@ const Orders = () => {
             </header>
 
             <div className={styles.orderGrid}>
-                {paginatedOrders.map(order => (
-                    <div key={order.orderId} className={styles.orderCard}>
-                        <div className={styles.cardMain}>
-                            <div className={styles.header}>
-                                <h3><HiOutlineUser/> {order.cart.user.firstname} {order.cart.user.lastname}'s Order</h3>
-                                <p className={styles.contact}><HiOutlinePhone/> Client contact: {order.cart.user.phone}
-                                </p>
-                            </div>
+                {paginatedOrders.length === 0 ? (
+                    <div className={styles.emptyOrdersCard}>
+                        <p>No logged rental entries match your current status filter criteria.</p>
+                    </div>
+                ) : (
+                    paginatedOrders.map(order => (
+                        <div key={order.orderId} className={styles.orderCard}>
+                            <div className={styles.cardMain}>
+                                <div className={styles.header}>
+                                    <h3><HiOutlineUser /> {order.cart.user.firstname} {order.cart.user.lastname}'s Order</h3>
+                                    <p className={styles.contact}><HiOutlinePhone /> Client contact: {order.cart.user.phone}</p>
+                                </div>
 
-                            <div className={styles.infoLine}>
-                                <HiOutlineMapPin/>
-                                <span>Address: {order.address.city}, {order.address.street} {order.address.number}</span>
-                            </div>
-                            <div className={styles.infoLine}>
-                                <HiOutlineCalendar/>
-                                <span>Rental: {new Date(order.rentalDateStart).toLocaleDateString()} - {new Date(order.rentalDateEnd).toLocaleDateString()}</span>
-                            </div>
-                            <div className={styles.infoLine}>
-                                <HiOutlineBell/>
-                                <span>
-                                Status: <span className={`${styles.statusBadge} ${getStatusClass(order.orderStatus.status)}`}>{order.orderStatus.status}</span>
-                                </span>
-                            </div>
-                            <div className={styles.infoLine}>
-                                <HiOutlineCurrencyDollar/>
-                                <span>Cost: <strong>{order.totalCost.toFixed(2)} zł</strong></span>
-                            </div>
+                                <div className={styles.infoLine}>
+                                    <HiOutlineMapPin />
+                                    <span>Address: {order.address.city}, {order.address.street} {order.address.number}</span>
+                                </div>
+                                <div className={styles.infoLine}>
+                                    <HiOutlineCalendar />
+                                    <span>Rental: {new Date(order.rentalDateStart).toLocaleDateString()} - {new Date(order.rentalDateEnd).toLocaleDateString()}</span>
+                                </div>
+                                <div className={styles.infoLine}>
+                                    <HiOutlineBell />
+                                    <span>
+                                        Status: <span className={`${styles.statusBadge} ${getStatusClass(order.orderStatus.status)}`}>{order.orderStatus.status}</span>
+                                    </span>
+                                </div>
+                                <div className={styles.infoLine}>
+                                    <HiOutlineCurrencyDollar />
+                                    <span>Cost: <strong>{order.totalCost.toFixed(2)} zł</strong></span>
+                                </div>
 
-                            <div className={styles.actionButtons}>
-                                <button onClick={() => handleToggleDetails(order.orderId)} className={styles.btnShow}>
-                                    {expandedOrderId === order.orderId ? (
-                                        <><HiOutlineEyeOff/> Hide</>
-                                    ) : (
-                                        <><HiOutlineEye/> Show details</>
-                                    )}
-                                </button>
-
-                                <button onClick={() => handleSendInvoice(order.orderId)} className={styles.btnInvoice}>
-                                    <HiOutlinePaperAirplane/> Send Invoice
-                                </button>
-
-                                {/* Client-specific Cancel */}
-                                {order.orderStatus.orderStatusId === 1 && !isStaff && (
-                                    <button onClick={() => handleStatusChange(order.orderId, 7)}
-                                            className={styles.btnCancel}>
-                                        Cancel Order
-                                    </button>
-                                )}
-
-                                {/* Staff-specific State Machine */}
-                                {isStaff && (
-                                    <div className={styles.staffActions}>
-                                        {order.orderStatus.orderStatusId === 1 && (
-                                            <>
-                                                <button onClick={() => handleStatusChange(order.orderId, 6)}
-                                                        className={styles.btnApprove}>Approve
-                                                </button>
-                                                <button onClick={() => handleStatusChange(order.orderId, 5)}
-                                                        className={styles.btnReject}>Reject
-                                                </button>
-                                            </>
+                                <div className={styles.actionButtons}>
+                                    <button onClick={() => handleToggleDetails(order.orderId)} className={styles.btnShow}>
+                                        {expandedOrderId === order.orderId ? (
+                                            <><HiOutlineEyeOff /> Hide</>
+                                        ) : (
+                                            <><HiOutlineEye /> Show details</>
                                         )}
-                                        {order.orderStatus.orderStatusId === 6 &&
-                                            <button onClick={() => handleStatusChange(order.orderId, 2)}
-                                                    className={styles.btnReady}>Ready</button>}
-                                        {order.orderStatus.orderStatusId === 2 &&
-                                            <button onClick={() => handleStatusChange(order.orderId, 3)}
-                                                    className={styles.btnRent}>Rent</button>}
-                                        {order.orderStatus.orderStatusId === 3 &&
-                                            <button onClick={() => handleStatusChange(order.orderId, 4)}
-                                                    className={styles.btnReturn}>Return</button>}
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+                                    </button>
 
-                        {expandedOrderId === order.orderId && orderDetails[order.orderId] && (
-                            <div className={styles.detailsTray}>
-                                <h4>Items in this order:</h4>
-                                <div className={styles.productList}>
-                                    {orderDetails[order.orderId].productsDTO.map((product, idx) => (
-                                        <div key={`${product.name}-${idx}`} className={styles.productMiniCard}>
-                                            <img
-                                                src={`${import.meta.env.VITE_API_BASE_URL}/img/products/${product.imageFilepath?.split('/').pop()}`}
-                                                alt={product.name}
-                                            />
-                                            <p>{product.name}</p>
-                                            <span>{product.price} zł</span>
+                                    <button onClick={() => handleSendInvoice(order.orderId)} className={styles.btnInvoice}>
+                                        <HiOutlinePaperAirplane /> Send Invoice
+                                    </button>
+
+                                    {/* Client-specific Cancel */}
+                                    {order.orderStatus.orderStatusId === STATUS_IDS.PROCESSING && !isStaff && (
+                                        <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.CANCELED)}
+                                                className={styles.btnCancel}>
+                                            Cancel Order
+                                        </button>
+                                    )}
+
+                                    {/* Staff-specific State Machine */}
+                                    {isStaff && (
+                                        <div className={styles.staffActions}>
+                                            {order.orderStatus.orderStatusId === STATUS_IDS.PROCESSING && (
+                                                <>
+                                                    <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.ACCEPTED)}
+                                                            className={styles.btnApprove}>Approve
+                                                    </button>
+                                                    <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.REJECTED)}
+                                                            className={styles.btnReject}>Reject
+                                                    </button>
+                                                </>
+                                            )}
+                                            {order.orderStatus.orderStatusId === STATUS_IDS.ACCEPTED && (
+                                                <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.READY)}
+                                                        className={styles.btnReady}>Ready</button>
+                                            )}
+                                            {order.orderStatus.orderStatusId === STATUS_IDS.READY && (
+                                                <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.RENTED)}
+                                                        className={styles.btnRent}>Rent</button>
+                                            )}
+                                            {order.orderStatus.orderStatusId === STATUS_IDS.RENTED && (
+                                                <button onClick={() => handleStatusChange(order.orderId, STATUS_IDS.RETURNED)}
+                                                        className={styles.btnReturn}>Return</button>
+                                            )}
                                         </div>
-                                    ))}
+                                    )}
                                 </div>
                             </div>
-                        )}
-                    </div>
-                ))}
+
+                            {expandedOrderId === order.orderId && orderDetails[order.orderId] && (
+                                <div className={styles.detailsTray}>
+                                    <h4>Items in this order:</h4>
+                                    <div className={styles.productList}>
+                                        {orderDetails[order.orderId].productsDTO.map((product, idx) => (
+                                            <div key={`${product.name}-${idx}`} className={styles.productMiniCard}>
+                                                <img
+                                                    src={`${import.meta.env.VITE_API_BASE_URL}/img/products/${product.imageFilepath?.split('/').pop()}`}
+                                                    alt={product.name}
+                                                />
+                                                <p>{product.name}</p>
+                                                <span>{product.price} zł</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    ))
+                )}
             </div>
 
             <div className={styles.pagination}>
                 <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>
-                    <HiChevronLeft/>
+                    <HiChevronLeft />
                 </button>
                 <span>Page {currentPage} of {totalPages}</span>
                 <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>
-                    <HiChevronRight/>
+                    <HiChevronRight />
                 </button>
             </div>
         </div>
     );
 };
+
 export default Orders;

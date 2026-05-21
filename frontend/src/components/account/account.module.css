@@ -114,10 +114,18 @@
 }
 
 /* --- Form Elements --- */
+.profileForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+}
+
 .formGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+    width: 100%;
 }
 
 .fullWidth {
@@ -198,17 +206,49 @@
 }
 
 .formActions {
+    grid-column: span 2;
+    grid-row: start;
     display: flex;
     align-items: center;
     gap: 12px;
     margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
 }
+
+.formActionsUnder {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+    width: 100%;
+}
+
+.formActionsRight {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 
 /* --- Display & Security --- */
 .infoDisplay {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+}
+
+.infoDisplay .fullWidth {
+    grid-column: span 2;
 }
 
 .infoItem {

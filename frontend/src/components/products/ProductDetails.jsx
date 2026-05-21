@@ -3,8 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { productService } from '@/services/productService';
 import { cartService } from '@/services/cartService';
 import styles from './ProductDetails.module.css';
-import {IoCheckmarkDoneSharp} from "react-icons/io5";
-import {HiOutlineShoppingBag} from "react-icons/hi";
+import { IoCheckmarkDoneSharp } from "react-icons/io5";
+import { HiOutlineShoppingBag, HiOutlineInformationCircle } from "react-icons/hi";
 import toast from "react-hot-toast";
 
 const ProductDetails = () => {
@@ -19,7 +19,6 @@ const ProductDetails = () => {
         const fetchDetails = async () => {
             try {
                 const data = await productService.getByName(name);
-                console.log(data);
                 setProduct(data);
             } catch (err) {
                 toast.error("Could not find this piece of gear.");
@@ -32,25 +31,28 @@ const ProductDetails = () => {
 
     useEffect(() => {
         const syncCart = async () => {
+            if (!product) return;
             try {
                 const cartItems = await cartService.getCart();
                 const alreadyThere = cartItems.some(item =>
-                    item.product?.name === name || item.name === name
+                    item.product?.name === product.name || item.name === product.name
                 );
                 setIsInCart(alreadyThere);
             } catch (err) {
-                toast.error("Failed to sync cart", err);
+                console.error("Failed to sync cart", err);
             }
         };
 
-        if (name) syncCart();
-    }, [name]);
+        syncCart();
+    }, [product]);
 
     const handleAddToCart = async () => {
+        if (isAdding || isInCart || !product?.available) return;
+
         setIsAdding(true);
         try {
             await cartService.addProduct(product.name);
-            window.dispatchEvent(new Event('cartUpdated'))
+            window.dispatchEvent(new Event('cartUpdated'));
             setIsInCart(true);
             toast.success(`${product.name} is now in your cart!`, {
                 icon: <HiOutlineShoppingBag style={{ color: '#0066ff' }} />,
@@ -58,7 +60,9 @@ const ProductDetails = () => {
             });
         } catch (error) {
             if (error.response?.status === 409) {
-                toast('This item is already in your cart', { icon: 'ℹ️' });
+                toast('This item is already in your cart', {
+                    icon: <HiOutlineInformationCircle style={{ color: '#0066ff', fontSize: '1.25rem' }} />
+                });
                 setIsInCart(true);
             } else {
                 toast.error(error.response?.data?.message || "Failed to add to cart");
@@ -101,15 +105,15 @@ const ProductDetails = () => {
                     <div className={styles.specsGrid}>
                         <div className={styles.specItem}>
                             <span>Size</span>
-                            <strong>{product.size}</strong>
+                            <strong>{product.size || 'N/A'}</strong>
                         </div>
                         <div className={styles.specItem}>
                             <span>Level</span>
-                            <strong>{product.skillLevel?.name}</strong>
+                            <strong>{product.skillLevel?.name || 'All Levels'}</strong>
                         </div>
                         <div className={styles.specItem}>
                             <span>Weight</span>
-                            <strong>{product.weight} kg</strong>
+                            <strong>{product.weight ? `${product.weight} kg` : 'N/A'}</strong>
                         </div>
                     </div>
 
@@ -128,7 +132,7 @@ const ProductDetails = () => {
                             'Currently Rented'
                         ) : isInCart ? (
                             <>
-                                <IoCheckmarkDoneSharp style={{marginRight: '8px'}}/>
+                                <IoCheckmarkDoneSharp style={{ marginRight: '8px' }} />
                                 Reserved in Cart
                             </>
                         ) : (

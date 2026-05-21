@@ -9,17 +9,9 @@ import { ROUTES } from "@/Routes.js"; // Ensure this is imported
 const GearManagement = () => {
     const { name } = useParams();
     const navigate = useNavigate();
-    const isEditMode = !!name;
+    const isEditMode = !!name && name !== ":name";
 
-    const categories = [
-        "Racing",
-        "Freestyle",
-        "All-Mountain",
-        "Freeride",
-        "Cross Country",
-        "Powder",
-        "Big-Mountain"
-    ];
+    const categories = ["Racing", "Freestyle", "All-Mountain", "Freeride", "Cross Country", "Powder", "Big-Mountain"];
     const skillLevels = ["Beginner", "Intermediate", "Advanced", "Expert"];
     const equipmentTypes = ["Ski", "Snowboard", "Helmet"];
 
@@ -80,9 +72,9 @@ const GearManagement = () => {
             productDTO: {
                 productId: Number(formData.id),
                 name: formData.name,
-                brand: formData.brand, // Add this line
-                model: formData.model, // Add this line
-                price: formData.price,
+                brand: formData.brand,
+                model: formData.model,
+                price: formData.price ? parseFloat(formData.price) : 0.0,
                 description: formData.description,
                 size: formData.size,
                 weight: formData.weight,

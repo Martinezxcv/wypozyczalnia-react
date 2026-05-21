@@ -30,7 +30,7 @@ const Management = () => {
             if (data && data.length > 0) {
                 const highest = Math.max(...data.map(p => p.price));
                 setAbsoluteMaxPrice(highest);
-                setFilters(prev => ({ ...prev, maxPrice: highest }));
+                setFilters(prev => ({ ...prev, maxPrice: prev.maxPrice > highest ? highest : prev.maxPrice }));
             }
         } catch (err) {
             toast.error("Failed to sync inventory");
@@ -128,45 +128,51 @@ const Management = () => {
                         <th>Product Details</th>
                         <th>Type / Category</th>
                         <th>Status</th>
-                        {/* New Column */}
                         <th>Price</th>
                         <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
-                    {filteredProducts.map(product => (
-                        <tr key={product.productId}>
-                            <td>
-                                <div className={styles.productInfo}>
-                                    <strong>{product.name}</strong>
-                                    <span className={styles.subText}>
-                                {product.brand} {product.model}
-                            </span>
-                                </div>
-                            </td>
-                            <td>{product.equipmentType?.name} / {product.category?.name}</td>
-                            {/* Status Column */}
-                            <td>
-                        <span
-                            className={`${styles.statusBadge} ${product.available ? styles.available : styles.unavailable}`}>
-                            {product.available ? "Available" : "Unavailable"}
-                        </span>
-                            </td>
-                            <td>{product.price} zł</td>
-                            <td>
-                                <div className={styles.actionBtns}>
-                                    <button className={styles.editBtn}
-                                            onClick={() => navigate(`${ROUTES.MANAGEMENT.PRODUCT_FORM}/${product.name}`)}>
-                                        <HiOutlinePencil/>
-                                    </button>
-                                    <button className={styles.deleteBtn}
-                                            onClick={() => handleDelete(product.productId, product.name)}>
-                                        <HiOutlineTrash/>
-                                    </button>
-                                </div>
+                    {filteredProducts.length === 0 ? (
+                        <tr>
+                            <td colSpan="5" className={styles.emptyTableState}>
+                                No gear items match your selected filter criteria.
                             </td>
                         </tr>
-                    ))}
+                    ) : (
+                        filteredProducts.map(product => (
+                            <tr key={product.productId}>
+                                <td>
+                                    <div className={styles.productInfo}>
+                                        <strong>{product.name}</strong>
+                                        <span className={styles.subText}>
+                            {product.brand} {product.model}
+                        </span>
+                                    </div>
+                                </td>
+                                <td>{product.equipmentType?.name} / {product.category?.name}</td>
+                                <td>
+                    <span
+                        className={`${styles.statusBadge} ${product.available ? styles.available : styles.unavailable}`}>
+                        {product.available ? "Available" : "Unavailable"}
+                    </span>
+                                </td>
+                                <td>{product.price} zł</td>
+                                <td>
+                                    <div className={styles.actionBtns}>
+                                        <button className={styles.editBtn}
+                                                onClick={() => navigate(`${ROUTES.MANAGEMENT.PRODUCT_FORM}/${product.name}`)}>
+                                            <HiOutlinePencil/>
+                                        </button>
+                                        <button className={styles.deleteBtn}
+                                                onClick={() => handleDelete(product.productId, product.name)}>
+                                            <HiOutlineTrash/>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))
+                    )}
                     </tbody>
                 </table>
             </div>

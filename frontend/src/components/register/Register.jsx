@@ -1,23 +1,24 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import styles from './Register.module.css';
 import registerBg from '@/assets/Snowboarder.jpg';
 import logoImg from '@/assets/shredgear-logo.png';
 import { ROUTES } from "@/Routes.js";
-import { authService } from "@/services/authService.js"
-import {registerSchema} from "@/schemas/authSchema.js";
+import { authService } from "@/services/authService.js";
+import { registerSchema } from "@/schemas/authSchema.js";
+import toast from 'react-hot-toast';
 
 const Register = () => {
+    const navigate = useNavigate();
 
     useEffect(() => {
+        const originalStyle = window.getComputedStyle(document.body).overflow;
         document.body.style.overflow = 'hidden';
 
         return () => {
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = originalStyle;
         };
     }, []);
-
-    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         firstName: '', lastName: '', email: '',
@@ -33,44 +34,54 @@ const Register = () => {
 
         setFormData(prev => ({ ...prev, [id]: value }));
 
-        const fieldSchema = registerSchema.shape[id];
-        const result = fieldSchema.safeParse(value);
+        const fieldSchema = registerSchema.shape[id] || registerSchema.shape[id.toLowerCase()];
 
-        setFieldErrors(prev => ({
-            ...prev,
-            [id]: result.success ? '' : result.error.issues[0].message
-        }));
+        if (fieldSchema) {
+            const result = fieldSchema.safeParse(value);
+            setFieldErrors(prev => ({
+                ...prev,
+                [id]: result.success ? '' : result.error.issues[0].message
+            }));
+        }
     };
 
     const handleRegister = async (e) => {
         e.preventDefault();
+        setFormError('');
 
-        const result = registerSchema.safeParse(formData);
+        const validationPayload = {
+            firstname: formData.firstName,
+            lastname: formData.lastName,
+            email: formData.email,
+            phone: formData.phone,
+            username: formData.username,
+            password: formData.password
+        };
+
+        const result = registerSchema.safeParse(validationPayload);
 
         if (!result.success) {
             const newErrors = {};
             result.error.issues.forEach((issue) => {
-                newErrors[issue.path[0]] = issue.message;
+                const formFieldKey = issue.path[0] === 'firstname' ? 'firstName' :
+                    issue.path[0] === 'lastname' ? 'lastName' : issue.path[0];
+                newErrors[formFieldKey] = issue.message;
             });
             setFieldErrors(newErrors);
+            toast.error("Please correct the highlighted fields.");
             return;
         }
 
         setIsLoading(true);
         try {
-            await authService.register({
-                firstname: formData.firstName,
-                lastname: formData.lastName,
-                email: formData.email,
-                phone: formData.phone,
-                username: formData.username,
-                password: formData.password
-            });
-
-            alert('Registration successful!');
+            await authService.register(validationPayload);
+            toast.success('Registration successful! Welcome to ShredGear.');
             navigate(ROUTES.AUTH.LOGIN);
         } catch (err) {
-            setFormError(err.response?.data?.message || 'Registration failed.');
+            const backendData = err.response?.data;
+            const message = (typeof backendData === 'object' ? backendData.message : backendData)
+                || 'Registration failed. Please try again.';
+            setFormError(message);
         } finally {
             setIsLoading(false);
         }

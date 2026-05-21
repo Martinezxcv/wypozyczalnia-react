@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import {generatePath, useNavigate} from "react-router-dom";
 import { cartService } from '@/services/cartService';
 import styles from './ProductCard.module.css';
-import {HiOutlineExclamationCircle, HiOutlineShoppingBag, HiOutlineShoppingCart} from "react-icons/hi";
+import {
+    HiOutlineExclamationCircle,
+    HiOutlineInformationCircle,
+    HiOutlineShoppingBag,
+    HiOutlineShoppingCart
+} from "react-icons/hi";
 import {IoCheckmarkDoneSharp} from "react-icons/io5";
 import toast from "react-hot-toast";
 import {ROUTES} from "@/Routes.js";
@@ -20,6 +25,7 @@ const ProductCard = ({ product, isAlreadyInCart}) => {
 
     const handleAddToCart = async (e) => {
         e.stopPropagation();
+        if(isAdding || isInCart) return;
         setIsAdding(true);
 
         try {
@@ -33,7 +39,7 @@ const ProductCard = ({ product, isAlreadyInCart}) => {
         } catch (error) {
             if (error.response?.status === 409) {
                 toast('Already in your cart!', {
-                    icon: 'ℹ️',
+                    icon: <HiOutlineInformationCircle style={{ color: '#0066ff', fontSize: '1.25rem' }} />,
                     style: {
                         borderRadius: '10px',
                         background: '#f8fafc',

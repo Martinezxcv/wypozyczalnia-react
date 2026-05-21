@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { productService } from '@/services/productService.js'
+import { productService } from '@/services/productService.js';
 import ProductCard from './ProductCard';
 import styles from './ProductPage.module.css';
-import {cartService} from "@/services/cartService.js";
+import { cartService } from "@/services/cartService.js";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -17,36 +17,50 @@ const ProductsPage = () => {
         skillLevel: 'All',
         size: 'All',
         maxPrice: 500,
-
     });
+
+    const syncCart = async () => {
+        try {
+            const cartData = await cartService.getCart();
+            setCartItems(cartData);
+        } catch (err) {
+            console.log("User not logged in, cart empty.");
+            setCartItems([]);
+        }
+    };
 
     useEffect(() => {
         const loadData = async () => {
             const productData = await productService.getAll();
             setProducts(productData);
 
-            try {
-                const cartData = await cartService.getCart();
-                setCartItems(cartData);
-            } catch (err) {
-                console.log("User not logged in, cart empty.");
-            }
+            await syncCart();
 
             if (productData && productData.length > 0) {
                 const highest = Math.max(...productData.map(p => p.price));
                 setAbsoluteMaxPrice(highest);
-                setFilters(prev => ({ ...prev, maxPrice: highest }));
+                setFilters(prev => ({
+                    ...prev,
+                    maxPrice: prev.maxPrice > highest ? highest : prev.maxPrice
+                }));
             }
         };
         loadData();
     }, []);
 
+    useEffect(() => {
+        window.addEventListener('cartUpdated', syncCart);
+        return () => window.removeEventListener('cartUpdated', syncCart);
+    }, []);
+
     const filteredProducts = useMemo(() => {
         return products.filter(p => {
-            const typeMatch = filters.equipmentType === 'All' || p.equipmentType.name === filters.equipmentType;
-            const catMatch = filters.category === 'All' || p.category.name === filters.category;
-            const skillMatch = filters.skillLevel === 'All' || p.skillLevel.name === filters.skillLevel;
-            const sizeMatch = filters.size === 'All' || p.size.name === filters.size;
+            const typeMatch = filters.equipmentType === 'All' || p.equipmentType?.name === filters.equipmentType;
+            const catMatch = filters.category === 'All' || p.category?.name === filters.category;
+            const skillMatch = filters.skillLevel === 'All' || p.skillLevel?.name === filters.skillLevel;
+            const productSizeStr = typeof p.size === 'object' ? p.size?.name : p.size;
+            const sizeMatch = filters.size === 'All' || productSizeStr === filters.size;
+
             const priceMatch = p.price <= filters.maxPrice;
 
             return typeMatch && catMatch && skillMatch && sizeMatch && priceMatch;
@@ -57,8 +71,7 @@ const ProductsPage = () => {
         setCurrentPage(1);
     }, [filters]);
 
-    // Pagination Calculation
-    const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+    const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
     const currentItems = filteredProducts.slice(
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
@@ -66,7 +79,6 @@ const ProductsPage = () => {
 
     const handleFilterChange = (e) => {
         const { name, value } = e.target;
-
         setFilters(prev => ({
             ...prev,
             [name]: name === 'maxPrice' ? parseFloat(value) : value
@@ -101,7 +113,6 @@ const ProductsPage = () => {
                             <option value="All-Mountain-Freestyle">All-Mountain-Freestyle</option>
                             <option value="Powder">Powder</option>
                             <option value="Big-Mountain">Big-Mountain</option>
-
                         </select>
                     </div>
 
@@ -115,6 +126,7 @@ const ProductsPage = () => {
                             <option value="XL">XL</option>
                         </select>
                     </div>
+
                     <div className={styles.filterGroup}>
                         <label>Max Price: <strong>{filters.maxPrice}zł</strong></label>
                         <input
@@ -136,15 +148,21 @@ const ProductsPage = () => {
             </aside>
 
             <main className={styles.mainContent}>
-                <div className={styles.grid}>
-                    {currentItems.map(product => (
-                        <ProductCard
-                            key={product.productId}
-                            product={product}
-                            isAlreadyInCart={cartItems.some(item => item.name === product.name)}
-                        />
-                    ))}
-                </div>
+                {currentItems.length === 0 ? (
+                    <div className={styles.emptyGalleryState}>
+                        <p>No gear matches your current filter choices.</p>
+                    </div>
+                ) : (
+                    <div className={styles.grid}>
+                        {currentItems.map(product => (
+                            <ProductCard
+                                key={product.productId}
+                                product={product}
+                                isAlreadyInCart={cartItems.some(item => item.product?.name === product.name || item.name === product.name)}
+                            />
+                        ))}
+                    </div>
+                )}
 
                 {totalPages > 1 && (
                     <div className={styles.pagination}>

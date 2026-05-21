@@ -105,68 +105,75 @@ const Cart = () => {
         <div className={styles.cartPage}>
             <div className={styles.container}>
                 <h1 className={styles.title}><HiOutlineShoppingBag /> Your Selection</h1>
+                {cartItems.length === 0 ? (
+                    <div className={styles.emptyCartCard}>
+                        <p>Your equipment selection is empty. Head back to our inventory to choose gear!</p>
+                    </div>
+                ) : (
+                    <div className={styles.mainGrid}>
+                        {/* LEFT: Items List */}
+                        <div className={styles.itemsSection}>
+                            {cartItems.map((item) => (
+                                <div key={item.name} className={styles.itemCard}>
+                                    <div className={styles.imageWrapper}>
+                                        <img
+                                            src={`${import.meta.env.VITE_API_BASE_URL}/img/products/${item.imageFilepath?.split('/').pop()}`}
+                                            alt={item.name}
+                                            crossOrigin="anonymous"
+                                        />
+                                    </div>
+                                    <div className={styles.itemInfo}>
+                                        <h3>{item.name}</h3>
+                                        <p>{item.price?.toFixed(2)} zł / day</p>
+                                    </div>
+                                    <button onClick={() => handleDelete(item.name)} className={styles.removeIconBtn}>
+                                        <HiOutlineTrash/>
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
 
-                <div className={styles.mainGrid}>
-                    {/* LEFT: Items List */}
-                    <div className={styles.itemsSection}>
-                        {cartItems.map((item) => (
-                            <div key={item.name} className={styles.itemCard}>
-                                <div className={styles.imageWrapper}>
-                                    <img
-                                        src={`${import.meta.env.VITE_API_BASE_URL}/img/products/${item.imageFilepath?.split('/').pop()}`}
-                                        alt={item.name}
-                                        crossOrigin="anonymous"
+                        {/* RIGHT: Summary & Calendar */}
+                        <aside className={styles.summarySidebar}>
+                            <div className={styles.stickyBox}>
+                                <h3>Rental Details</h3>
+
+                                <div className={styles.datePickerGroup}>
+                                    <label><HiCalendar/> Pick-up & Return</label>
+                                    <DatePicker
+                                        selected={startDate}
+                                        onChange={(dates) => {
+                                            const [start, end] = dates;
+                                            setStartDate(start);
+                                            setEndDate(end);
+                                        }}
+                                        startDate={startDate}
+                                        endDate={endDate}
+                                        selectsRange
+                                        inline
+                                        minDate={new Date()}
                                     />
                                 </div>
-                                <div className={styles.itemInfo}>
-                                    <h3>{item.name}</h3>
-                                    <p>{item.price?.toFixed(2)} zł / day</p>
+
+                                <div className={styles.costBreakdown}>
+                                    <div className={styles.costRow}>
+                                        <span>Estimated Total:</span>
+                                        <span className={styles.totalPrice}>{totalCost.toFixed(2)} zł</span>
+                                    </div>
+                                    <button
+                                        className={styles.checkoutBtn}
+                                        onClick={handlePlaceOrder}
+                                        disabled={!endDate || cartItems.length === 0 || isOrdering}
+                                    >
+                                        {isOrdering ? "Processing..." : "Checkout Now"}
+                                    </button>
                                 </div>
-                                <button onClick={() => handleDelete(item.name)} className={styles.removeIconBtn}>
-                                    <HiOutlineTrash/>
-                                </button>
                             </div>
-                        ))}
+                        </aside>
                     </div>
+                )
+                }
 
-                    {/* RIGHT: Summary & Calendar */}
-                    <aside className={styles.summarySidebar}>
-                    <div className={styles.stickyBox}>
-                            <h3>Rental Details</h3>
-
-                            <div className={styles.datePickerGroup}>
-                                <label><HiCalendar /> Pick-up & Return</label>
-                                <DatePicker
-                                    selected={startDate}
-                                    onChange={(dates) => {
-                                        const [start, end] = dates;
-                                        setStartDate(start);
-                                        setEndDate(end);
-                                    }}
-                                    startDate={startDate}
-                                    endDate={endDate}
-                                    selectsRange
-                                    inline
-                                    minDate={new Date()}
-                                />
-                            </div>
-
-                            <div className={styles.costBreakdown}>
-                                <div className={styles.costRow}>
-                                    <span>Estimated Total:</span>
-                                    <span className={styles.totalPrice}>{totalCost.toFixed(2)} zł</span>
-                                </div>
-                                <button
-                                    className={styles.checkoutBtn}
-                                    onClick={handlePlaceOrder}
-                                    disabled={!endDate || cartItems.length === 0 || isOrdering}
-                                >
-                                    {isOrdering ? "Processing..." : "Checkout Now"}
-                                </button>
-                            </div>
-                    </div>
-                    </aside>
-                </div>
             </div>
         </div>
     );
