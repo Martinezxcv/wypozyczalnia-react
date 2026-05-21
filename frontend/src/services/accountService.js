@@ -3,22 +3,22 @@ import { API_ENDPOINTS } from "@/Routes.js";
 
 export const accountService = {
     getUserInfo: async () => {
-        const response = await api.get(API_ENDPOINTS.USER_INFO);
+        const response = await api.get(API_ENDPOINTS.USER.INFO);
         return response.data;
     },
 
     updateUser: async (userData) => {
-        const response = await api.put(API_ENDPOINTS.UPDATE_USER, userData);
+        const response = await api.put(API_ENDPOINTS.USER.UPDATE, userData);
         return response.data;
     },
 
     getAddresses: async () => {
-        const response = await api.get(API_ENDPOINTS.GET_ADDRESSES);
+        const response = await api.get(API_ENDPOINTS.ADDRESS.GET_ALL);
         return response.data;
     },
 
     addAddress: async (addressDto) => {
-        const response = await api.post(API_ENDPOINTS.ADD_ADDRESS, addressDto);
+        const response = await api.post(API_ENDPOINTS.ADDRESS.ADD, addressDto);
         return response.data;
     },
 
@@ -26,7 +26,7 @@ export const accountService = {
         const params = new URLSearchParams();
         params.append('addressId', addressId);
 
-        const response = await api.post(API_ENDPOINTS.SET_DEFAULT_ADDRESS, params, {
+        const response = await api.post(API_ENDPOINTS.ADDRESS.SET_DEFAULT, params, {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
         });
         return response.data;

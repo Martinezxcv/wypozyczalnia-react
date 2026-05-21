@@ -1,33 +1,61 @@
+// FRONTEND APP ROUTES
 export const ROUTES = {
-    LOGIN: '/login',
-    REGISTER: '/register',
-    DASHBOARD: '/main',
-    PRODUCTS: '/products',
-    PRODUCT_DETAILS: '/products/:name',
-    CART: '/cart',
-    PROFILE: '/profile',
-    FORGOT_PASSWORD: '/forgot-password',
-    ORDERS: '/orders',
-    ACCOUNT: '/account'
+    AUTH: {
+        LOGIN: '/login',
+        REGISTER: '/register',
+        FORGOT_PASSWORD: '/forgot-password',
+    },
+    STORE: {
+        DASHBOARD: '/main',
+        PRODUCTS: '/products',
+        PRODUCT_DETAILS: '/products/:name',
+        CART: '/cart',
+    },
+    ACCOUNT: {
+        PROFILE: '/profile',
+        ORDERS: '/orders',
+        SETTINGS: '/account',
+    },
+    MANAGEMENT: {
+        DASHBOARD: '/management',
+        PRODUCT_FORM: '/management/productForm',
+        PRODUCT_FORM_PATTERN: '/management/productForm/:name?',
+    }
 };
 
+// BACKEND ENDPOINTS
 export const API_ENDPOINTS = {
-    LOGIN: '/user/signin',
-    REGISTER: '/user/signup',
-    BROWSE_PRODUCTS: '/product',
-    GET_CART: '/cart',
-    ADD_PRODUCT_TO_CART: '/cart/addProduct',
-    DELETE_PRODUCT_FROM_CART: '/cart/deleteProduct',
-    CLEAR_CART: '/cart/clear',
-    PLACE_ORDER: '/orders',
-    PRODUCT_DETAILS: (name) => `/product/${encodeURIComponent(name)}`,
-    GET_ORDERS: (isStaff) => isStaff ? '/orders/all' : '/orders',
-    GET_ORDER_DETAILS: `/orders/details`,
-    SEND_INVOICE: `/orders/invoice`,
-    CHANGE_ORDER_STATUS: '/orders/changeOrderStatus',
-    USER_INFO: '/user/info',
-    UPDATE_USER: '/user/change',
-    GET_ADDRESSES: '/address',
-    ADD_ADDRESS: '/address/add',
-    SET_DEFAULT_ADDRESS: '/address/setDefault',
+    AUTH: {
+        LOGIN: '/user/signin',
+        REGISTER: '/user/signup',
+    },
+    CART: {
+        GET: '/cart',
+        ADD_ITEM: '/cart/addProduct',
+        REMOVE_ITEM: '/cart/deleteProduct',
+        CLEAR: '/cart/clear',
+    },
+    PRODUCTS: {
+        GET_ALL: '/product',
+        GET_BY_NAME: (name) => `/product/${encodeURIComponent(name)}`,
+        CREATE: '/product',
+        UPDATE: '/product',
+        DELETE: (id) => `/product/${id}`,
+    },
+    ORDERS: {
+        GET: '/orders',
+        GET_LIST: (isStaff) => isStaff ? '/orders/all' : '/orders',
+        DETAILS: '/orders/details',
+        SEND_INVOICE: '/orders/invoice',
+        CHANGE_STATUS: '/orders/changeOrderStatus',
+    },
+    USER: {
+        INFO: '/user/info',
+        UPDATE: '/user/change',
+    },
+    ADDRESS: {
+        GET_ALL: '/address',
+        ADD: '/address/add',
+        SET_DEFAULT: '/address/setDefault',
+    }
 };

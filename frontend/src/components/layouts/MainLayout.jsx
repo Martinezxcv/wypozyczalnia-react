@@ -14,7 +14,7 @@ const MainLayout = () => {
 
     const handleLogout = () => {
         logout();
-        navigate(ROUTES.LOGIN);
+        navigate(ROUTES.AUTH.LOGIN);
     };
 
     useEffect(() => {
@@ -36,28 +36,28 @@ const MainLayout = () => {
         <div className={styles.dashboardContainer}>
             <nav className={styles.navbar}>
                 <div className={styles.navLeft}>
-                    <Link to={ROUTES.DASHBOARD}>
+                    <Link to={ROUTES.STORE.DASHBOARD}>
                         <img src={logoImg} alt="ShredGear" className={styles.navLogo}/>
                     </Link>
                 </div>
 
                 <div className={styles.navRight}>
                     <div className={styles.navLinks}>
-                        <Link to={ROUTES.PRODUCTS} className={styles.navItem}>
+                        <Link to={ROUTES.STORE.PRODUCTS} className={styles.navItem}>
                             Products
                         </Link>
 
                         {(user?.role === 'Manager' || user?.role === 'Employee') && (
-                            <Link to="/management" className={styles.navItem}>
+                            <Link to={ROUTES.MANAGEMENT.DASHBOARD} className={styles.navItem}>
                                 Management
                             </Link>
                         )}
 
-                        <Link to={ROUTES.ORDERS} className={styles.navItem}>
+                        <Link to={ROUTES.ACCOUNT.ORDERS} className={styles.navItem}>
                             Orders
                         </Link>
 
-                        <Link to={ROUTES.CART} className={styles.cartWrapper}>
+                        <Link to={ROUTES.STORE.CART} className={styles.cartWrapper}>
                             Cart
                             {cartCount > 0 && (
                                 <span className={styles.cartCountBadge}>{cartCount}</span>
@@ -84,7 +84,7 @@ const MainLayout = () => {
                                         <span>{user?.role}</span>
                                     </div>
                                     <Link
-                                        to={ROUTES.ACCOUNT}
+                                        to={ROUTES.ACCOUNT.PROFILE}
                                         className={styles.dropdownItem}
                                         onClick={() => setIsMenuOpen(false)}
                                     >

@@ -30,8 +30,6 @@ const AccountSettings = () => {
             ]);
             setUserData(info);
             setAddresses(addrList);
-            // ... fill your profile form
-            console.log(addrList)
         } catch (err) {
             toast.error("Failed to load data");
         }
@@ -41,7 +39,7 @@ const AccountSettings = () => {
         try {
             await accountService.setDefaultAddress(id);
             toast.success("Default address updated");
-            loadData(); // Refresh the list to move the badge
+            loadData();
         } catch (err) {
             toast.error("Update failed");
         }
@@ -81,7 +79,7 @@ const AccountSettings = () => {
                             {userData?.firstname?.[0]}{userData?.lastname?.[0]}
                         </div>
                         <h3>{userData?.firstname} {userData?.lastname}</h3>
-                        <span>{userData?.role || 'Customer'}</span>
+                        <span>{userData?.role?.[0]}</span>
                     </div>
                     <nav className={styles.sideNav}>
                         <button className={activeTab === 'profile' ? styles.active : ''} onClick={() => setActiveTab('profile')}>

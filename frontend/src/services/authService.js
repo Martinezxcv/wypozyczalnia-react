@@ -3,7 +3,7 @@ import { API_ENDPOINTS } from "@/Routes.js";
 
 export const authService = {
     login: async (credentials) => {
-        const response = await api.post(API_ENDPOINTS.LOGIN, credentials);
+        const response = await api.post(API_ENDPOINTS.AUTH.LOGIN, credentials);
         if (response.data.jwtToken) {
             localStorage.setItem('jwtToken', response.data.jwtToken);
         }
@@ -11,7 +11,7 @@ export const authService = {
     },
 
     register: async (userData) => {
-        const response = await api.post(API_ENDPOINTS.REGISTER, userData);
+        const response = await api.post(API_ENDPOINTS.AUTH.REGISTER, userData);
         return response.data;
     },
 

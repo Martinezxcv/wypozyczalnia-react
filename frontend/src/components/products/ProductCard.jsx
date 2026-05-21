@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import {useNavigate} from "react-router-dom";
+import {generatePath, useNavigate} from "react-router-dom";
 import { cartService } from '@/services/cartService';
 import styles from './ProductCard.module.css';
 import {HiOutlineExclamationCircle, HiOutlineShoppingBag, HiOutlineShoppingCart} from "react-icons/hi";
 import {IoCheckmarkDoneSharp} from "react-icons/io5";
 import toast from "react-hot-toast";
+import {ROUTES} from "@/Routes.js";
 
 const ProductCard = ({ product, isAlreadyInCart}) => {
     const [isAdding, setIsAdding] = useState(false);
@@ -13,7 +14,8 @@ const ProductCard = ({ product, isAlreadyInCart}) => {
     const navigate = useNavigate();
 
     const handleCardClick = () => {
-        navigate(`/products/${product.name}`);
+        const path = generatePath(ROUTES.STORE.PRODUCT_DETAILS, { name: product.name });
+        navigate(path);
     };
 
     const handleAddToCart = async (e) => {

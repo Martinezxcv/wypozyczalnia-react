@@ -11,6 +11,10 @@ import Cart from "@/components/cart/Cart.jsx";
 import {Toaster} from "react-hot-toast";
 import Orders from "@/components/orders/Order.jsx";
 import Account from "@/components/account/account.jsx";
+import ProductManagement from "@/components/management/ProductForm.jsx";
+import Management from "@/components/management/Management.jsx";
+import AddProduct from "@/components/management/ProductForm.jsx";
+import ProductForm from "@/components/management/ProductForm.jsx";
 
 function App() {
     return (
@@ -29,19 +33,21 @@ function App() {
 
             <Routes>
                 {/* Public Routes */}
-                <Route path="/" element={<Navigate to={ROUTES.LOGIN} />} />
-                <Route path={ROUTES.LOGIN} element={<Login />} />
-                <Route path={ROUTES.REGISTER} element={<Register />} />
+                <Route path="/" element={<Navigate to={ROUTES.AUTH.LOGIN} />} />
+                <Route path={ROUTES.AUTH.LOGIN} element={<Login />} />
+                <Route path={ROUTES.AUTH.REGISTER} element={<Register />} />
 
                 {/* Private Routes */}
                 <Route element={<ProtectedRoute />}>
                     <Route element={<MainLayout />}>
-                        <Route path={ROUTES.DASHBOARD} element={<MainDashboard />} />
-                        <Route path={ROUTES.PRODUCTS} element={<ProductPage />} />
-                        <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetails />} />
-                        <Route path={ROUTES.CART} element={<Cart/>} />
-                        <Route path={ROUTES.ORDERS} element={<Orders/>} />
-                        <Route path={ROUTES.ACCOUNT} element={<Account/>} />
+                        <Route path={ROUTES.STORE.DASHBOARD} element={<MainDashboard />} />
+                        <Route path={ROUTES.STORE.PRODUCTS} element={<ProductPage />} />
+                        <Route path={ROUTES.STORE.PRODUCT_DETAILS} element={<ProductDetails />} />
+                        <Route path={ROUTES.STORE.CART} element={<Cart/>} />
+                        <Route path={ROUTES.ACCOUNT.ORDERS} element={<Orders/>} />
+                        <Route path={ROUTES.ACCOUNT.PROFILE} element={<Account/>} />
+                        <Route path={ROUTES.MANAGEMENT.PRODUCT_FORM_PATTERN} element={<ProductForm/>} />
+                        <Route path={ROUTES.MANAGEMENT.DASHBOARD} element={<Management/>} />
                     </Route>
                 </Route>
             </Routes>

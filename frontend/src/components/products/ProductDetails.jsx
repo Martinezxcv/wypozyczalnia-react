@@ -8,7 +8,7 @@ import {HiOutlineShoppingBag} from "react-icons/hi";
 import toast from "react-hot-toast";
 
 const ProductDetails = () => {
-    const { productName } = useParams();
+    const { name } = useParams();
     const navigate = useNavigate();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -18,7 +18,7 @@ const ProductDetails = () => {
     useEffect(() => {
         const fetchDetails = async () => {
             try {
-                const data = await productService.getByName(productName);
+                const data = await productService.getByName(name);
                 console.log(data);
                 setProduct(data);
             } catch (err) {
@@ -27,15 +27,15 @@ const ProductDetails = () => {
                 setLoading(false);
             }
         };
-        if (productName) fetchDetails();
-    }, [productName]);
+        if (name) fetchDetails();
+    }, [name]);
 
     useEffect(() => {
         const syncCart = async () => {
             try {
                 const cartItems = await cartService.getCart();
                 const alreadyThere = cartItems.some(item =>
-                    item.productName === productName || item.name === productName
+                    item.product?.name === name || item.name === name
                 );
                 setIsInCart(alreadyThere);
             } catch (err) {
@@ -43,8 +43,8 @@ const ProductDetails = () => {
             }
         };
 
-        if (productName) syncCart();
-    }, [productName]);
+        if (name) syncCart();
+    }, [name]);
 
     const handleAddToCart = async () => {
         setIsAdding(true);

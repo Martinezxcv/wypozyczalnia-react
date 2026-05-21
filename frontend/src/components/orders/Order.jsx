@@ -24,7 +24,7 @@ const Orders = () => {
     const ordersPerPage = 4;
 
     const isStaff = user?.role === 'Manager' || user?.role === 'Employee' || user?.role === 'Online Sales Representative';
-    const statusOptions = ['All', 'Processing', 'Approved', 'Ready', 'Rented', 'Returned', 'Rejected', 'Canceled'];
+    const statusOptions = ['All', 'Processing', 'Accepted', 'Ready', 'Rented', 'Returned', 'Rejected', 'Canceled'];
 
     const loadOrders = async () => {
         try {

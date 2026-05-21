@@ -68,7 +68,7 @@ const Register = () => {
             });
 
             alert('Registration successful!');
-            navigate(ROUTES.LOGIN);
+            navigate(ROUTES.AUTH.LOGIN);
         } catch (err) {
             setFormError(err.response?.data?.message || 'Registration failed.');
         } finally {
@@ -121,7 +121,7 @@ const Register = () => {
                     </form>
 
                     <p className={styles.registerText}>
-                        Already have an account? <Link to={ROUTES.LOGIN} className={styles.registerLink}>Log in</Link>
+                        Already have an account? <Link to={ROUTES.AUTH.LOGIN} className={styles.registerLink}>Log in</Link>
                     </p>
                 </div>
             </div>

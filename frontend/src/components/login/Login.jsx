@@ -19,7 +19,7 @@ const Login = () => {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate(ROUTES.DASHBOARD, { replace: true });
+            navigate(ROUTES.STORE.DASHBOARD, { replace: true });
         }
     }, [isAuthenticated, navigate]);
 
@@ -93,7 +93,7 @@ const Login = () => {
                     <div className={styles.secondaryLinks}>
                         <a href="#forgot" className={styles.forgotLink}>Forgot password?</a>
                         <span className={styles.registerText}>
-              Don't have an account? <Link to={ROUTES.REGISTER} className={styles.registerLink}>Register here</Link>
+              Don't have an account? <Link to={ROUTES.AUTH.REGISTER} className={styles.registerLink}>Register here</Link>
             </span>
                     </div>
 
